@@ -1,0 +1,256 @@
+# Loan Default Prediction
+
+## Overview
+
+This project aims to predict whether a borrower is likely to default on a loan using machine learning classification algorithms. The objective is to identify high-risk borrowers based on demographic, financial, and loan-related attributes.
+
+The project compares multiple classification models and improves performance through hyperparameter tuning using GridSearchCV.
+
+---
+
+## Problem Statement
+
+Financial institutions face significant risks when issuing loans to borrowers who may default. The goal of this project is to build a predictive model that can classify borrowers as likely to default or not default based on historical loan application data.
+
+---
+
+## Dataset
+
+The dataset contains **255,347 loan records** with borrower information and loan details.
+
+### Target Variable
+
+* **Default**
+
+  * 0 → No Default
+  * 1 → Default
+
+### Features
+
+* Age
+* Income
+* LoanAmount
+* CreditScore
+* MonthsEmployed
+* NumCreditLines
+* InterestRate
+* LoanTerm
+* DTIRatio
+* Education
+* EmploymentType
+* MaritalStatus
+* HasMortgage
+* HasDependents
+* LoanPurpose
+* HasCoSigner
+
+---
+
+## Data Preprocessing
+
+The following preprocessing steps were performed:
+
+1. Removed the `LoanID` column.
+2. Applied One-Hot Encoding to categorical variables.
+3. Scaled numerical features using StandardScaler.
+4. Split the dataset into training and testing sets.
+
+---
+
+## Models Evaluated
+
+The following machine learning models were trained and evaluated:
+
+* Logistic Regression
+* Decision Tree Classifier
+* Random Forest Classifier
+* Gaussian Naive Bayes
+* Tuned Random Forest (GridSearchCV)
+
+---
+
+## Hyperparameter Tuning
+
+Random Forest was optimized using GridSearchCV.
+
+### Parameter Grid
+
+```python
+{
+    'n_estimators': [100, 200, 300],
+    'max_depth': [5, 10, 15, None],
+    'min_samples_split': [2, 5, 10],
+    'min_samples_leaf': [1, 2, 4]
+}
+```
+
+### Optimization Metric
+
+Recall was used as the scoring metric because identifying loan defaulters is more important than maximizing overall accuracy.
+
+---
+
+## Best Model
+
+### Tuned Random Forest
+
+#### Best Parameters
+
+```python
+{
+    'max_depth': 5,
+    'min_samples_leaf': 4,
+    'min_samples_split': 5,
+    'n_estimators': 100
+}
+```
+
+---
+
+## Model Performance
+
+### Confusion Matrix
+
+```text
+[[30858 14312]
+ [ 1926  3974]]
+```
+
+### Classification Metrics
+
+| Metric                  | Score |
+| ----------------------- | ----- |
+| Accuracy                | 0.68  |
+| Precision               | 0.22  |
+| Recall                  | 0.67  |
+| F1-Score                | 0.33  |
+| ROC-AUC Score           | 0.712 |
+| Average Precision Score | 0.237 |
+
+---
+
+## Additional Evaluation
+
+### ROC-AUC Score
+
+The model achieved a ROC-AUC score of **0.712**, indicating a good ability to distinguish between borrowers who are likely to default and those who are not.
+
+### Average Precision Score
+
+The model achieved an Average Precision score of **0.237**, which summarizes the Precision-Recall curve and provides a more informative evaluation for imbalanced datasets than accuracy alone.
+
+---
+
+## Interpretation
+
+The final model correctly identified:
+
+* 3,974 loan defaulters
+* Missed 1,926 loan defaulters
+
+Compared to the baseline Random Forest model, recall improved from **3%** to **67%**.
+
+Although overall accuracy decreased from 89% to 68%, the model became significantly more effective at identifying high-risk borrowers, which is the primary objective in loan default prediction.
+
+---
+
+## Evaluation Metrics Used
+
+* Confusion Matrix
+* Accuracy
+* Precision
+* Recall
+* F1-Score
+* ROC-AUC Score
+* Average Precision Score
+* Precision-Recall Curve
+
+### Why Recall Was Prioritized
+
+In loan default prediction:
+
+* False Negative: A defaulter is predicted as safe.
+* False Positive: A safe borrower is predicted as risky.
+
+Missing a defaulter can result in financial losses for a lender. Therefore, recall was prioritized during model selection and hyperparameter tuning.
+
+---
+
+## Technologies Used
+
+* Python
+* Pandas
+* NumPy
+* Scikit-Learn
+* Matplotlib
+
+---
+
+## Project Structure
+
+```text
+loan-default-predictor/
+│
+├── data/
+│   └── loan_default.csv
+│
+├── src/
+│   ├── data_preprocessing.py
+│   ├── model.py
+│   └── evaluate.py
+│
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Installation
+
+Install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Running the Project
+
+```bash
+python main.py
+```
+
+---
+
+## Future Improvements
+
+* XGBoost
+* LightGBM
+* Feature Importance Analysis
+* SHAP Explainability
+* Model Deployment using Streamlit
+* Automated Loan Risk Scoring Dashboard
+
+---
+
+## Key Learnings
+
+* Data preprocessing and feature engineering
+* Handling imbalanced classification problems
+* Model comparison and evaluation
+* Hyperparameter tuning using GridSearchCV
+* Understanding the trade-off between accuracy and recall
+* Evaluating models using ROC-AUC and Precision-Recall metrics
+* Selecting evaluation metrics based on business requirements
+
+---
+
+## Conclusion
+
+Multiple classification algorithms were evaluated, including Logistic Regression, Decision Tree, Random Forest, and Naive Bayes. Hyperparameter tuning using GridSearchCV significantly improved Random Forest performance.
+
+The final model achieved a recall of 67%, compared to 3% for the baseline Random Forest model, substantially improving the identification of potential loan defaulters. The model also achieved a ROC-AUC score of 0.712 and an Average Precision score of 0.237, demonstrating reasonable discrimination capability on an imbalanced dataset.
+
+The project highlights the importance of choosing evaluation metrics that align with business objectives rather than relying solely on accuracy.
